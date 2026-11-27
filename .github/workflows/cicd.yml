@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   ci:
-    name: CI - Build & Validate
+    name: CI - Build & Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -36,7 +36,11 @@ jobs:
         run: |
           node --check script.js
           node --check business-logic.js
+          node --check tests/shopping.test.js
           echo "JavaScript syntax is valid!"
+
+      - name: Run Automated Tests
+        run: node --test
 
       - name: Prepare Website Artifact
         run: |
