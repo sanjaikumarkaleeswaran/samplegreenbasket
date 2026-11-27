@@ -1,0 +1,103 @@
+css
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background-color: #f4f8f4;
+  color: #222;
+  line-height: 1.6;
+}
+header {
+  background-color: #2e7d32;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+h1, h2 {
+  color: #1b5e20;
+  margin-bottom: 1rem;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.product-card {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+}
+.product-card input {
+  width: 60px;
+  padding: 5px;
+  margin: 10px 0;
+  text-align: center;
+}
+button, .btn {
+  display: inline-block;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+button:hover, .btn:hover {
+  background-color: #1b5e20;
+}
+.btn-danger {
+  background-color: #c62828;
+}
+.btn-danger:hover {
+  background-color: #8e0000;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 0.75rem;
+  text-align: left;
+}
+th {
+  background-color: #e8f5e9;
+}
+.summary-box {
+  text-align: right;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+.summary-box p {
+  margin: 0.4rem 0;
+}
+.hidden {
+  display: none;
+}

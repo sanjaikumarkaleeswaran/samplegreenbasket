@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenBasket - Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>GreenBasket</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Fresh Grocery Catalogue</h1>
+    <div class="product-grid">
+      <div class="product-card">
+        <h3>Fresh Apples (1 kg)</h3>
+        <p>Price: Rs. 120</p>
+        <label>Qty: <input type="number" id="qty-1" value="1" min="1"></label><br>
+        <button onclick="addToCart(1, 'Fresh Apples (1 kg)', 120, 'qty-1')">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <h3>Organic Milk (1 L)</h3>
+        <p>Price: Rs. 60</p>
+        <label>Qty: <input type="number" id="qty-2" value="1" min="1"></label><br>
+        <button onclick="addToCart(2, 'Organic Milk (1 L)', 60, 'qty-2')">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <h3>Basmati Rice (1 kg)</h3>
+        <p>Price: Rs. 120</p>
+        <label>Qty: <input type="number" id="qty-3" value="1" min="1"></label><br>
+        <button onclick="addToCart(3, 'Basmati Rice (1 kg)', 120, 'qty-3')">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="business-logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

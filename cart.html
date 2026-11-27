@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenBasket - Shopping Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>GreenBasket</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Your Shopping Cart</h1>
+
+    <!-- Empty Cart Message (Shown in Sprint 1 & when cart is empty) -->
+    <div id="empty-cart-section">
+      <p>Your shopping cart is currently empty.</p>
+      <br>
+      <a href="products.html" class="btn">Continue Shopping</a>
+    </div>
+
+    <!-- Populated Cart Section (Active in Sprint 2 & 3) -->
+    <div id="cart-content-section" class="hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Unit Price (Rs.)</th>
+            <th>Quantity</th>
+            <th>Amount (Rs.)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="cart-items-body"></tbody>
+      </table>
+
+      <div class="summary-box">
+        <p>Subtotal: <strong>Rs. <span id="cart-subtotal">0</span></strong></p>
+        <p id="discount-row" class="hidden">Discount (10% on Rs. 500+): <strong>- Rs. <span id="cart-discount">0</span></strong></p>
+        <p id="payable-row" class="hidden" style="font-size: 1.3rem; color: #1b5e20;">
+          Final Payable: <strong>Rs. <span id="cart-final">0</span></strong>
+        </p>
+      </div>
+
+      <br>
+      <a href="products.html" class="btn">Continue Shopping</a>
+      <button class="btn-danger" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+
+  <script src="business-logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

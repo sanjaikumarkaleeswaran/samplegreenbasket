@@ -1,0 +1,8 @@
+{
+  "name": "greenbasket-shopping-portal",
+  "version": "1.0.0",
+  "description": "Online Grocery Shopping Portal - DevOps CI/CD Assignment",
+  "scripts": {
+    "test": "node --test"
+  }
+}

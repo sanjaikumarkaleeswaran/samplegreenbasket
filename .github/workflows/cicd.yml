@@ -1,0 +1,61 @@
+name: GreenBasket CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  ci:
+    name: CI - Build & Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Required Website Files
+        run: |
+          test -f index.html
+          test -f products.html
+          test -f cart.html
+          test -f style.css
+          test -f script.js
+          test -f business-logic.js
+          echo "All required files exist!"
+
+      - name: Validate JavaScript Syntax
+        run: |
+          node --check script.js
+          node --check business-logic.js
+          echo "JavaScript syntax is valid!"
+
+      - name: Prepare Website Artifact
+        run: |
+          mkdir -p _site
+          cp index.html products.html cart.html style.css script.js business-logic.js _site/
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+
+  cd:
+    name: CD - Deploy to GitHub Pages
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
